@@ -65,7 +65,7 @@ It builds differently on each platform.
 
 ## Add
 
-Use [mulle-sde](//github.com/mulle-sde) to add MulleObjCOSFoundation to your project:
+Use [mulle-sde](https://mulle-sde.github.io/) to add MulleObjCOSFoundation to your project:
 
 ``` sh
 mulle-sde add github:MulleFoundation/MulleObjCOSFoundation
@@ -73,7 +73,7 @@ mulle-sde add github:MulleFoundation/MulleObjCOSFoundation
 
 ## Install
 
-Use [mulle-sde](//github.com/mulle-sde) to build and install MulleObjCOSFoundation and all dependencies:
+Use [mulle-sde](https://mulle-sde.github.io/) to build and install MulleObjCOSFoundation and all dependencies:
 
 ``` sh
 mulle-sde install --prefix /usr/local \
