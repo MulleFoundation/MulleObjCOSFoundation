@@ -18,8 +18,8 @@ re-exports the OS-specific classes provided by `MulleObjCOSBaseFoundation`
 (platform-neutral) and the platform libraries (`MulleObjCPosixFoundation`,
 `MulleObjCBSDFoundation`, `MulleObjCFreeBSDFoundation`,
 `MulleObjCDarwinFoundation`, `MulleObjCLinuxFoundation`,
-`MulleObjCWindowsFoundation`). Importing `MulleObjCOSFoundation.h` is enough to
-obtain all of them.
+`MulleObjCWindowsFoundation`). Importing `MulleObjCOSFoundation.h` imports all of
+them unconditionally (there are no per-platform `#if` guards).
 
 ## 2. Key Concepts & Design Philosophy
 

@@ -1,3 +1,19 @@
+### 0.27.1
+
+
+* document that importing `MulleObjCOSFoundation.h` pulls in all platform-specific foundation libraries unconditionally (no per-platform `#if` guards), so a single import is sufficient
+
+
+
+* Remove MulleObjCOSBaseFoundation and MulleObjCPosixFoundation from the sourcetree configuration, cola properties and README requirement lists
+* Point README mulle-sde links at https://mulle-sde.github.io/
+* Regenerate the sourcetree overview graph without the removed nodes
+
+
+* replace verbose mandatory-step instructions with a situation-to-command table
+* document library and separate test-project build/retest workflows in one place
+* drop obsolete howto pages covering dependencies, debugging, and testing
+
 ## 0.27.0
 
 

@@ -58,3 +58,21 @@ export PROJECT_EXTENSIONS="m:aam"
 export MULLE_TEST_PLATFORMS="linux"
 
 
+#
+#
+#
+export TEST_PROJECT_URL="https://github.com/MulleFoundation/MulleObjCOSFoundation/archive/latest.tar.gz"
+
+
+#
+#
+#
+export TEST_PROJECT_NODETYPE="tar"
+
+
+#
+#
+#
+export TEST_PROJECT_TAG="latest"
+
+
