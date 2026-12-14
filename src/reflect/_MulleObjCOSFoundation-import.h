@@ -39,67 +39,9 @@
 //    toggle optional     : `mulle-sde dependency mark MulleObjCPosixFoundation [no-]require`
 //    remove for platform : `mulle-sde dependency mark MulleObjCPosixFoundation no-platform-<uname>`
 //        (use `mulle-sourcetree-to-c --unames` to list known values)
-#import <MulleObjCPosixFoundation/MulleObjCPosixFoundation.h>   // MulleObjCPosixFoundation
-
-// To remove the following dependency (headers and library) completely:
-//   `mulle-sde dependency remove MulleObjCBSDFoundation`
-// (Use 6E2AAB9F-B18D-4F5C-8075-787198AD5F61 instead of MulleObjCBSDFoundation, if there are duplicate entries)
-//
-// You can tweak the following #import with these commands:
-//    remove #import      : `mulle-sde dependency mark MulleObjCBSDFoundation no-header`
-//    rename              : `mulle-sde dependency|library set MulleObjCBSDFoundation include whatever.h`
-//    reorder             : `mulle-sde dependency move MulleObjCBSDFoundation <up|down>`
-//    toggle objc         : `mulle-sde dependency mark MulleObjCBSDFoundation [no-]import`
-//    toggle public       : `mulle-sde dependency mark MulleObjCBSDFoundation [no-]public`
-//    toggle optional     : `mulle-sde dependency mark MulleObjCBSDFoundation [no-]require`
-//    remove for platform : `mulle-sde dependency mark MulleObjCBSDFoundation no-platform-<uname>`
-//        (use `mulle-sourcetree-to-c --unames` to list known values)
-#import <MulleObjCBSDFoundation/MulleObjCBSDFoundation.h>   // MulleObjCBSDFoundation
-
-// To remove the following dependency (headers and library) completely:
-//   `mulle-sde dependency remove MulleObjCFreeBSDFoundation`
-// (Use 64E37B7C-89A7-4083-9219-8C7A9E2CB688 instead of MulleObjCFreeBSDFoundation, if there are duplicate entries)
-//
-// You can tweak the following #import with these commands:
-//    remove #import      : `mulle-sde dependency mark MulleObjCFreeBSDFoundation no-header`
-//    rename              : `mulle-sde dependency|library set MulleObjCFreeBSDFoundation include whatever.h`
-//    reorder             : `mulle-sde dependency move MulleObjCFreeBSDFoundation <up|down>`
-//    toggle objc         : `mulle-sde dependency mark MulleObjCFreeBSDFoundation [no-]import`
-//    toggle public       : `mulle-sde dependency mark MulleObjCFreeBSDFoundation [no-]public`
-//    toggle optional     : `mulle-sde dependency mark MulleObjCFreeBSDFoundation [no-]require`
-//    remove for platform : `mulle-sde dependency mark MulleObjCFreeBSDFoundation no-platform-<uname>`
-//        (use `mulle-sourcetree-to-c --unames` to list known values)
-#import <MulleObjCFreeBSDFoundation/MulleObjCFreeBSDFoundation.h>   // MulleObjCFreeBSDFoundation
-
-// To remove the following dependency (headers and library) completely:
-//   `mulle-sde dependency remove MulleObjCDarwinFoundation`
-// (Use AF8181DD-B873-467D-801F-26D6B80C3375 instead of MulleObjCDarwinFoundation, if there are duplicate entries)
-//
-// You can tweak the following #import with these commands:
-//    remove #import      : `mulle-sde dependency mark MulleObjCDarwinFoundation no-header`
-//    rename              : `mulle-sde dependency|library set MulleObjCDarwinFoundation include whatever.h`
-//    reorder             : `mulle-sde dependency move MulleObjCDarwinFoundation <up|down>`
-//    toggle objc         : `mulle-sde dependency mark MulleObjCDarwinFoundation [no-]import`
-//    toggle public       : `mulle-sde dependency mark MulleObjCDarwinFoundation [no-]public`
-//    toggle optional     : `mulle-sde dependency mark MulleObjCDarwinFoundation [no-]require`
-//    remove for platform : `mulle-sde dependency mark MulleObjCDarwinFoundation no-platform-<uname>`
-//        (use `mulle-sourcetree-to-c --unames` to list known values)
-#import <MulleObjCDarwinFoundation/MulleObjCDarwinFoundation.h>   // MulleObjCDarwinFoundation
-
-// To remove the following dependency (headers and library) completely:
-//   `mulle-sde dependency remove MulleObjCLinuxFoundation`
-// (Use 2E986B12-539E-46C0-B2E4-A008BDC547A0 instead of MulleObjCLinuxFoundation, if there are duplicate entries)
-//
-// You can tweak the following #import with these commands:
-//    remove #import      : `mulle-sde dependency mark MulleObjCLinuxFoundation no-header`
-//    rename              : `mulle-sde dependency|library set MulleObjCLinuxFoundation include whatever.h`
-//    reorder             : `mulle-sde dependency move MulleObjCLinuxFoundation <up|down>`
-//    toggle objc         : `mulle-sde dependency mark MulleObjCLinuxFoundation [no-]import`
-//    toggle public       : `mulle-sde dependency mark MulleObjCLinuxFoundation [no-]public`
-//    toggle optional     : `mulle-sde dependency mark MulleObjCLinuxFoundation [no-]require`
-//    remove for platform : `mulle-sde dependency mark MulleObjCLinuxFoundation no-platform-<uname>`
-//        (use `mulle-sourcetree-to-c --unames` to list known values)
-#import <MulleObjCLinuxFoundation/MulleObjCLinuxFoundation.h>   // MulleObjCLinuxFoundation
+# if ! defined( _WIN32) && ! defined( _WIN32) && ! defined( _WIN32)
+# import <MulleObjCPosixFoundation/MulleObjCPosixFoundation.h>   // MulleObjCPosixFoundation
+#endif
 
 // To remove the following dependency (headers and library) completely:
 //   `mulle-sde dependency remove MulleObjCWindowsFoundation`
@@ -114,19 +56,6 @@
 //    toggle optional     : `mulle-sde dependency mark MulleObjCWindowsFoundation [no-]require`
 //    remove for platform : `mulle-sde dependency mark MulleObjCWindowsFoundation no-platform-<uname>`
 //        (use `mulle-sourcetree-to-c --unames` to list known values)
-#import <MulleObjCWindowsFoundation/MulleObjCWindowsFoundation.h>   // MulleObjCWindowsFoundation
-
-// To remove the following dependency (headers and library) completely:
-//   `mulle-sde dependency remove mulle-objc-tools`
-// (Use 4C683D0D-5A61-40F5-9A70-594F9D253AE5 instead of mulle-objc-tools, if there are duplicate entries)
-//
-// You can tweak the following #include with these commands:
-//    remove #include     : `mulle-sde dependency mark mulle-objc-tools no-header`
-//    rename              : `mulle-sde dependency|library set mulle-objc-tools include whatever.h`
-//    reorder             : `mulle-sde dependency move mulle-objc-tools <up|down>`
-//    toggle objc         : `mulle-sde dependency mark mulle-objc-tools [no-]import`
-//    toggle public       : `mulle-sde dependency mark mulle-objc-tools [no-]public`
-//    toggle optional     : `mulle-sde dependency mark mulle-objc-tools [no-]require`
-//    remove for platform : `mulle-sde dependency mark mulle-objc-tools no-platform-<uname>`
-//        (use `mulle-sourcetree-to-c --unames` to list known values)
-#include <mulle-objc-tools/mulle-objc-tools.h>   // mulle-objc-tools
+# if defined( _WIN32) || defined( _WIN32) || defined( _WIN32)
+# import <MulleObjCWindowsFoundation/MulleObjCWindowsFoundation.h>   // MulleObjCWindowsFoundation
+#endif

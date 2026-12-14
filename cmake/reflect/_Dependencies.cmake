@@ -138,764 +138,654 @@ endif()
 
 
 #
-# Generated from sourcetree: A2156205-AFA4-4D35-A055-772C756A6715;MulleObjCPosixFoundation;no-singlephase;
+# Generated from sourcetree: A2156205-AFA4-4D35-A055-772C756A6715;MulleObjCPosixFoundation;no-platform-mingw,no-platform-msys,no-platform-windows,no-require-link,no-singlephase;
 # Disable with : `mulle-sourcetree mark MulleObjCPosixFoundation no-link`
 # Disable for this platform: `mulle-sourcetree mark MulleObjCPosixFoundation no-cmake-platform-${MULLE_UNAME}`
 # Disable for a sdk: `mulle-sourcetree mark MulleObjCPosixFoundation no-cmake-sdk-<name>`
 #
-if( COLLECT_ALL_LOAD_DEPENDENCY_LIBRARIES_AS_NAMES)
-   list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES "MulleObjCPosixFoundation")
-else()
-   if( NOT MULLE_OBJC_POSIX_FOUNDATION_LIBRARY)
-      foreach( _TMP_MULLE_OBJC_POSIX_FOUNDATION_LIBRARY_TARGET MulleObjCPosixFoundation)
-         if( TARGET ${_TMP_MULLE_OBJC_POSIX_FOUNDATION_LIBRARY_TARGET})
-            set( MULLE_OBJC_POSIX_FOUNDATION_LIBRARY ${_TMP_MULLE_OBJC_POSIX_FOUNDATION_LIBRARY_TARGET})
-            break()
-         endif()
-      endforeach()
+if( NOT ${CMAKE_SYSTEM_NAME} MATCHES "Windows")
+   if( COLLECT_ALL_LOAD_DEPENDENCY_LIBRARIES_AS_NAMES)
+      list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES "MulleObjCPosixFoundation")
+   else()
       if( NOT MULLE_OBJC_POSIX_FOUNDATION_LIBRARY)
-         find_library( MULLE_OBJC_POSIX_FOUNDATION_LIBRARY NAMES
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCPosixFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCPosixFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCPosixFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCPosixFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            MulleObjCPosixFoundation
-            NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
-         )
-         if( NOT MULLE_OBJC_POSIX_FOUNDATION_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBRARIES)
+         foreach( _TMP_MULLE_OBJC_POSIX_FOUNDATION_LIBRARY_TARGET MulleObjCPosixFoundation)
+            if( TARGET ${_TMP_MULLE_OBJC_POSIX_FOUNDATION_LIBRARY_TARGET})
+               set( MULLE_OBJC_POSIX_FOUNDATION_LIBRARY ${_TMP_MULLE_OBJC_POSIX_FOUNDATION_LIBRARY_TARGET})
+               break()
+            endif()
+         endforeach()
+         if( NOT MULLE_OBJC_POSIX_FOUNDATION_LIBRARY)
             find_library( MULLE_OBJC_POSIX_FOUNDATION_LIBRARY NAMES
                ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCPosixFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
                ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCPosixFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
                ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCPosixFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
                ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCPosixFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
                MulleObjCPosixFoundation
+               NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
             )
-         endif()
-      endif()
-      message( STATUS "MULLE_OBJC_POSIX_FOUNDATION_LIBRARY is ${MULLE_OBJC_POSIX_FOUNDATION_LIBRARY}")
-   endif()
-   if( MULLE_OBJC_POSIX_FOUNDATION_LIBRARY)
-         #
-         # Add MULLE_OBJC_POSIX_FOUNDATION_LIBRARY to ALL_LOAD_DEPENDENCY_LIBRARIES list.
-         # Disable with: `mulle-sourcetree mark MulleObjCPosixFoundation no-cmake-add`
-         #
-         if( NOT ${MULLE_OBJC_POSIX_FOUNDATION_LIBRARY} IN_LIST ALL_LOAD_DEPENDENCY_LIBRARIES)
-            list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE_OBJC_POSIX_FOUNDATION_LIBRARY})
-         endif()
-         #
-         # Inherit information from dependency.
-         # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
-         # Disable with: `mulle-sourcetree mark MulleObjCPosixFoundation no-cmake-inherit`
-         #
-         # temporarily expand CMAKE_MODULE_PATH
-         get_filename_component( _TMP_MULLE_OBJC_POSIX_FOUNDATION_ROOT "${MULLE_OBJC_POSIX_FOUNDATION_LIBRARY}" DIRECTORY)
-         get_filename_component( _TMP_MULLE_OBJC_POSIX_FOUNDATION_ROOT "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_ROOT}" DIRECTORY)
-         #
-         #
-         # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
-         # Disable with: `mulle-sourcetree mark MulleObjCPosixFoundation no-cmake-dependency`
-         #
-         foreach( _TMP_MULLE_OBJC_POSIX_FOUNDATION_NAME "MulleObjCPosixFoundation")
-            set( _TMP_MULLE_OBJC_POSIX_FOUNDATION_DIR "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_POSIX_FOUNDATION_NAME}/cmake")
-            # use explicit path to avoid "surprises"
-            if( IS_DIRECTORY "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_DIR}")
-               list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_DIR}")
-               # we only want top level INHERIT_OBJC_DEPS, so disable them
-               if( NOT NO_INHERIT_OBJC_DEPS)
-                  set( NO_INHERIT_OBJC_DEPS OFF)
-               endif()
-               list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
-               set( NO_INHERIT_OBJC_DEPS ON)
-               #
-               include( "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
-               #
-               list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
-               list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
-               list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_DIR}")
-               #
-               unset( MULLE_OBJC_POSIX_FOUNDATION_DEFINITIONS)
-               unset( MULLE_OBJC_POSIX_FOUNDATION_RENDEZVOUS_GLOBALS)
-               include( "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND INHERITED_DEFINITIONS ${MULLE_OBJC_POSIX_FOUNDATION_DEFINITIONS})
-               include( "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND RENDEZVOUS_GLOBALS ${MULLE_OBJC_POSIX_FOUNDATION_RENDEZVOUS_GLOBALS})
-               break()
-            else()
-               message( STATUS "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_DIR} not found")
+            if( NOT MULLE_OBJC_POSIX_FOUNDATION_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBRARIES)
+               find_library( MULLE_OBJC_POSIX_FOUNDATION_LIBRARY NAMES
+                  ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCPosixFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
+                  ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCPosixFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
+                  ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCPosixFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
+                  ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCPosixFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
+                  MulleObjCPosixFoundation
+               )
             endif()
-         endforeach()
-         #
-         # Search for "MulleObjCDeps+<name>.h" in include directory.
-         # Disable with: `mulle-sourcetree mark MulleObjCPosixFoundation no-cmake-loader`
-         #
-         if( NOT NO_INHERIT_OBJC_DEPS)
+         endif()
+         message( STATUS "MULLE_OBJC_POSIX_FOUNDATION_LIBRARY is ${MULLE_OBJC_POSIX_FOUNDATION_LIBRARY}")
+      endif()
+      if( MULLE_OBJC_POSIX_FOUNDATION_LIBRARY)
+            #
+            # Add MULLE_OBJC_POSIX_FOUNDATION_LIBRARY to ALL_LOAD_DEPENDENCY_LIBRARIES list.
+            # Disable with: `mulle-sourcetree mark MulleObjCPosixFoundation no-cmake-add`
+            #
+            if( NOT ${MULLE_OBJC_POSIX_FOUNDATION_LIBRARY} IN_LIST ALL_LOAD_DEPENDENCY_LIBRARIES)
+               list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE_OBJC_POSIX_FOUNDATION_LIBRARY})
+            endif()
+            #
+            # Inherit information from dependency.
+            # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
+            # Disable with: `mulle-sourcetree mark MulleObjCPosixFoundation no-cmake-inherit`
+            #
+            # temporarily expand CMAKE_MODULE_PATH
+            get_filename_component( _TMP_MULLE_OBJC_POSIX_FOUNDATION_ROOT "${MULLE_OBJC_POSIX_FOUNDATION_LIBRARY}" DIRECTORY)
+            get_filename_component( _TMP_MULLE_OBJC_POSIX_FOUNDATION_ROOT "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_ROOT}" DIRECTORY)
+            #
+            #
+            # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
+            # Disable with: `mulle-sourcetree mark MulleObjCPosixFoundation no-cmake-dependency`
+            #
             foreach( _TMP_MULLE_OBJC_POSIX_FOUNDATION_NAME "MulleObjCPosixFoundation")
-               set( _TMP_MULLE_OBJC_POSIX_FOUNDATION_FILE "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_POSIX_FOUNDATION_NAME}/MulleObjCDeps+${_TMP_MULLE_OBJC_POSIX_FOUNDATION_NAME}.h")
-               if( EXISTS "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_FILE}")
-                  list( APPEND INHERITED_OBJC_DEPS ${_TMP_MULLE_OBJC_POSIX_FOUNDATION_FILE})
+               set( _TMP_MULLE_OBJC_POSIX_FOUNDATION_DIR "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_POSIX_FOUNDATION_NAME}/cmake")
+               # use explicit path to avoid "surprises"
+               if( IS_DIRECTORY "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_DIR}")
+                  list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_DIR}")
+                  # we only want top level INHERIT_OBJC_DEPS, so disable them
+                  if( NOT NO_INHERIT_OBJC_DEPS)
+                     set( NO_INHERIT_OBJC_DEPS OFF)
+                  endif()
+                  list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
+                  set( NO_INHERIT_OBJC_DEPS ON)
+                  #
+                  include( "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
+                  #
+                  list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
+                  list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
+                  list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_DIR}")
+                  #
+                  unset( MULLE_OBJC_POSIX_FOUNDATION_DEFINITIONS)
+                  unset( MULLE_OBJC_POSIX_FOUNDATION_RENDEZVOUS_GLOBALS)
+                  include( "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
+                  list( APPEND INHERITED_DEFINITIONS ${MULLE_OBJC_POSIX_FOUNDATION_DEFINITIONS})
+                  include( "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
+                  list( APPEND RENDEZVOUS_GLOBALS ${MULLE_OBJC_POSIX_FOUNDATION_RENDEZVOUS_GLOBALS})
                   break()
+               else()
+                  message( STATUS "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_DIR} not found")
                endif()
             endforeach()
-         endif()
-   else()
-      # Disable with: `mulle-sourcetree mark MulleObjCPosixFoundation no-require-link`
-      message( SEND_ERROR "MULLE_OBJC_POSIX_FOUNDATION_LIBRARY was not found in ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCPosixFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCPosixFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCPosixFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCPosixFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
-MulleObjCPosixFoundation")
+            #
+            # Search for "MulleObjCDeps+<name>.h" in include directory.
+            # Disable with: `mulle-sourcetree mark MulleObjCPosixFoundation no-cmake-loader`
+            #
+            if( NOT NO_INHERIT_OBJC_DEPS)
+               foreach( _TMP_MULLE_OBJC_POSIX_FOUNDATION_NAME "MulleObjCPosixFoundation")
+                  set( _TMP_MULLE_OBJC_POSIX_FOUNDATION_FILE "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_POSIX_FOUNDATION_NAME}/MulleObjCDeps+${_TMP_MULLE_OBJC_POSIX_FOUNDATION_NAME}.h")
+                  if( EXISTS "${_TMP_MULLE_OBJC_POSIX_FOUNDATION_FILE}")
+                     list( APPEND INHERITED_OBJC_DEPS ${_TMP_MULLE_OBJC_POSIX_FOUNDATION_FILE})
+                     break()
+                  endif()
+               endforeach()
+            endif()
+      else()
+         # Enable with: `mulle-sourcetree mark MulleObjCPosixFoundation require-link`
+         message( STATUS "MULLE_OBJC_POSIX_FOUNDATION_LIBRARY is missing but it is marked as \"no-require-link\"")
+      endif()
    endif()
 endif()
 
 
 #
-# Generated from sourcetree: 6E2AAB9F-B18D-4F5C-8075-787198AD5F61;MulleObjCBSDFoundation;no-singlephase;
+# Generated from sourcetree: 6E2AAB9F-B18D-4F5C-8075-787198AD5F61;MulleObjCBSDFoundation;no-header,no-platform-android,no-platform-emscripten,no-platform-linux,no-platform-mingw,no-platform-msys,no-platform-windows,no-require-link,no-singlephase;
 # Disable with : `mulle-sourcetree mark MulleObjCBSDFoundation no-link`
 # Disable for this platform: `mulle-sourcetree mark MulleObjCBSDFoundation no-cmake-platform-${MULLE_UNAME}`
 # Disable for a sdk: `mulle-sourcetree mark MulleObjCBSDFoundation no-cmake-sdk-<name>`
 #
-if( COLLECT_ALL_LOAD_DEPENDENCY_LIBRARIES_AS_NAMES)
-   list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES "MulleObjCBSDFoundation")
-else()
-   if( NOT MULLE_OBJC_BSD_FOUNDATION_LIBRARY)
-      foreach( _TMP_MULLE_OBJC_BSD_FOUNDATION_LIBRARY_TARGET MulleObjCBSDFoundation)
-         if( TARGET ${_TMP_MULLE_OBJC_BSD_FOUNDATION_LIBRARY_TARGET})
-            set( MULLE_OBJC_BSD_FOUNDATION_LIBRARY ${_TMP_MULLE_OBJC_BSD_FOUNDATION_LIBRARY_TARGET})
-            break()
-         endif()
-      endforeach()
+if( NOT (${CMAKE_SYSTEM_NAME} MATCHES "Android" OR ${CMAKE_SYSTEM_NAME} MATCHES "Emscripten" OR ${CMAKE_SYSTEM_NAME} MATCHES "Linux" OR ${CMAKE_SYSTEM_NAME} MATCHES "Windows"))
+   if( COLLECT_ALL_LOAD_DEPENDENCY_LIBRARIES_AS_NAMES)
+      list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES "MulleObjCBSDFoundation")
+   else()
       if( NOT MULLE_OBJC_BSD_FOUNDATION_LIBRARY)
-         find_library( MULLE_OBJC_BSD_FOUNDATION_LIBRARY NAMES
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCBSDFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCBSDFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCBSDFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCBSDFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            MulleObjCBSDFoundation
-            NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
-         )
-         if( NOT MULLE_OBJC_BSD_FOUNDATION_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBRARIES)
+         foreach( _TMP_MULLE_OBJC_BSD_FOUNDATION_LIBRARY_TARGET MulleObjCBSDFoundation)
+            if( TARGET ${_TMP_MULLE_OBJC_BSD_FOUNDATION_LIBRARY_TARGET})
+               set( MULLE_OBJC_BSD_FOUNDATION_LIBRARY ${_TMP_MULLE_OBJC_BSD_FOUNDATION_LIBRARY_TARGET})
+               break()
+            endif()
+         endforeach()
+         if( NOT MULLE_OBJC_BSD_FOUNDATION_LIBRARY)
             find_library( MULLE_OBJC_BSD_FOUNDATION_LIBRARY NAMES
                ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCBSDFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
                ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCBSDFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
                ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCBSDFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
                ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCBSDFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
                MulleObjCBSDFoundation
+               NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
             )
-         endif()
-      endif()
-      message( STATUS "MULLE_OBJC_BSD_FOUNDATION_LIBRARY is ${MULLE_OBJC_BSD_FOUNDATION_LIBRARY}")
-   endif()
-   if( MULLE_OBJC_BSD_FOUNDATION_LIBRARY)
-         #
-         # Add MULLE_OBJC_BSD_FOUNDATION_LIBRARY to ALL_LOAD_DEPENDENCY_LIBRARIES list.
-         # Disable with: `mulle-sourcetree mark MulleObjCBSDFoundation no-cmake-add`
-         #
-         if( NOT ${MULLE_OBJC_BSD_FOUNDATION_LIBRARY} IN_LIST ALL_LOAD_DEPENDENCY_LIBRARIES)
-            list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE_OBJC_BSD_FOUNDATION_LIBRARY})
-         endif()
-         #
-         # Inherit information from dependency.
-         # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
-         # Disable with: `mulle-sourcetree mark MulleObjCBSDFoundation no-cmake-inherit`
-         #
-         # temporarily expand CMAKE_MODULE_PATH
-         get_filename_component( _TMP_MULLE_OBJC_BSD_FOUNDATION_ROOT "${MULLE_OBJC_BSD_FOUNDATION_LIBRARY}" DIRECTORY)
-         get_filename_component( _TMP_MULLE_OBJC_BSD_FOUNDATION_ROOT "${_TMP_MULLE_OBJC_BSD_FOUNDATION_ROOT}" DIRECTORY)
-         #
-         #
-         # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
-         # Disable with: `mulle-sourcetree mark MulleObjCBSDFoundation no-cmake-dependency`
-         #
-         foreach( _TMP_MULLE_OBJC_BSD_FOUNDATION_NAME "MulleObjCBSDFoundation")
-            set( _TMP_MULLE_OBJC_BSD_FOUNDATION_DIR "${_TMP_MULLE_OBJC_BSD_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_BSD_FOUNDATION_NAME}/cmake")
-            # use explicit path to avoid "surprises"
-            if( IS_DIRECTORY "${_TMP_MULLE_OBJC_BSD_FOUNDATION_DIR}")
-               list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE_OBJC_BSD_FOUNDATION_DIR}")
-               # we only want top level INHERIT_OBJC_DEPS, so disable them
-               if( NOT NO_INHERIT_OBJC_DEPS)
-                  set( NO_INHERIT_OBJC_DEPS OFF)
-               endif()
-               list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
-               set( NO_INHERIT_OBJC_DEPS ON)
-               #
-               include( "${_TMP_MULLE_OBJC_BSD_FOUNDATION_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
-               #
-               list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
-               list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
-               list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE_OBJC_BSD_FOUNDATION_DIR}")
-               #
-               unset( MULLE_OBJC_BSD_FOUNDATION_DEFINITIONS)
-               unset( MULLE_OBJC_BSD_FOUNDATION_RENDEZVOUS_GLOBALS)
-               include( "${_TMP_MULLE_OBJC_BSD_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND INHERITED_DEFINITIONS ${MULLE_OBJC_BSD_FOUNDATION_DEFINITIONS})
-               include( "${_TMP_MULLE_OBJC_BSD_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND RENDEZVOUS_GLOBALS ${MULLE_OBJC_BSD_FOUNDATION_RENDEZVOUS_GLOBALS})
-               break()
-            else()
-               message( STATUS "${_TMP_MULLE_OBJC_BSD_FOUNDATION_DIR} not found")
+            if( NOT MULLE_OBJC_BSD_FOUNDATION_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBRARIES)
+               find_library( MULLE_OBJC_BSD_FOUNDATION_LIBRARY NAMES
+                  ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCBSDFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
+                  ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCBSDFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
+                  ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCBSDFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
+                  ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCBSDFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
+                  MulleObjCBSDFoundation
+               )
             endif()
-         endforeach()
-         #
-         # Search for "MulleObjCDeps+<name>.h" in include directory.
-         # Disable with: `mulle-sourcetree mark MulleObjCBSDFoundation no-cmake-loader`
-         #
-         if( NOT NO_INHERIT_OBJC_DEPS)
+         endif()
+         message( STATUS "MULLE_OBJC_BSD_FOUNDATION_LIBRARY is ${MULLE_OBJC_BSD_FOUNDATION_LIBRARY}")
+      endif()
+      if( MULLE_OBJC_BSD_FOUNDATION_LIBRARY)
+            #
+            # Add MULLE_OBJC_BSD_FOUNDATION_LIBRARY to ALL_LOAD_DEPENDENCY_LIBRARIES list.
+            # Disable with: `mulle-sourcetree mark MulleObjCBSDFoundation no-cmake-add`
+            #
+            if( NOT ${MULLE_OBJC_BSD_FOUNDATION_LIBRARY} IN_LIST ALL_LOAD_DEPENDENCY_LIBRARIES)
+               list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE_OBJC_BSD_FOUNDATION_LIBRARY})
+            endif()
+            #
+            # Inherit information from dependency.
+            # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
+            # Disable with: `mulle-sourcetree mark MulleObjCBSDFoundation no-cmake-inherit`
+            #
+            # temporarily expand CMAKE_MODULE_PATH
+            get_filename_component( _TMP_MULLE_OBJC_BSD_FOUNDATION_ROOT "${MULLE_OBJC_BSD_FOUNDATION_LIBRARY}" DIRECTORY)
+            get_filename_component( _TMP_MULLE_OBJC_BSD_FOUNDATION_ROOT "${_TMP_MULLE_OBJC_BSD_FOUNDATION_ROOT}" DIRECTORY)
+            #
+            #
+            # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
+            # Disable with: `mulle-sourcetree mark MulleObjCBSDFoundation no-cmake-dependency`
+            #
             foreach( _TMP_MULLE_OBJC_BSD_FOUNDATION_NAME "MulleObjCBSDFoundation")
-               set( _TMP_MULLE_OBJC_BSD_FOUNDATION_FILE "${_TMP_MULLE_OBJC_BSD_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_BSD_FOUNDATION_NAME}/MulleObjCDeps+${_TMP_MULLE_OBJC_BSD_FOUNDATION_NAME}.h")
-               if( EXISTS "${_TMP_MULLE_OBJC_BSD_FOUNDATION_FILE}")
-                  list( APPEND INHERITED_OBJC_DEPS ${_TMP_MULLE_OBJC_BSD_FOUNDATION_FILE})
+               set( _TMP_MULLE_OBJC_BSD_FOUNDATION_DIR "${_TMP_MULLE_OBJC_BSD_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_BSD_FOUNDATION_NAME}/cmake")
+               # use explicit path to avoid "surprises"
+               if( IS_DIRECTORY "${_TMP_MULLE_OBJC_BSD_FOUNDATION_DIR}")
+                  list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE_OBJC_BSD_FOUNDATION_DIR}")
+                  # we only want top level INHERIT_OBJC_DEPS, so disable them
+                  if( NOT NO_INHERIT_OBJC_DEPS)
+                     set( NO_INHERIT_OBJC_DEPS OFF)
+                  endif()
+                  list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
+                  set( NO_INHERIT_OBJC_DEPS ON)
+                  #
+                  include( "${_TMP_MULLE_OBJC_BSD_FOUNDATION_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
+                  #
+                  list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
+                  list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
+                  list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE_OBJC_BSD_FOUNDATION_DIR}")
+                  #
+                  unset( MULLE_OBJC_BSD_FOUNDATION_DEFINITIONS)
+                  unset( MULLE_OBJC_BSD_FOUNDATION_RENDEZVOUS_GLOBALS)
+                  include( "${_TMP_MULLE_OBJC_BSD_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
+                  list( APPEND INHERITED_DEFINITIONS ${MULLE_OBJC_BSD_FOUNDATION_DEFINITIONS})
+                  include( "${_TMP_MULLE_OBJC_BSD_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
+                  list( APPEND RENDEZVOUS_GLOBALS ${MULLE_OBJC_BSD_FOUNDATION_RENDEZVOUS_GLOBALS})
                   break()
+               else()
+                  message( STATUS "${_TMP_MULLE_OBJC_BSD_FOUNDATION_DIR} not found")
                endif()
             endforeach()
-         endif()
-   else()
-      # Disable with: `mulle-sourcetree mark MulleObjCBSDFoundation no-require-link`
-      message( SEND_ERROR "MULLE_OBJC_BSD_FOUNDATION_LIBRARY was not found in ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCBSDFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCBSDFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCBSDFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCBSDFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
-MulleObjCBSDFoundation")
+            #
+            # Search for "MulleObjCDeps+<name>.h" in include directory.
+            # Disable with: `mulle-sourcetree mark MulleObjCBSDFoundation no-cmake-loader`
+            #
+            if( NOT NO_INHERIT_OBJC_DEPS)
+               foreach( _TMP_MULLE_OBJC_BSD_FOUNDATION_NAME "MulleObjCBSDFoundation")
+                  set( _TMP_MULLE_OBJC_BSD_FOUNDATION_FILE "${_TMP_MULLE_OBJC_BSD_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_BSD_FOUNDATION_NAME}/MulleObjCDeps+${_TMP_MULLE_OBJC_BSD_FOUNDATION_NAME}.h")
+                  if( EXISTS "${_TMP_MULLE_OBJC_BSD_FOUNDATION_FILE}")
+                     list( APPEND INHERITED_OBJC_DEPS ${_TMP_MULLE_OBJC_BSD_FOUNDATION_FILE})
+                     break()
+                  endif()
+               endforeach()
+            endif()
+      else()
+         # Enable with: `mulle-sourcetree mark MulleObjCBSDFoundation require-link`
+         message( STATUS "MULLE_OBJC_BSD_FOUNDATION_LIBRARY is missing but it is marked as \"no-require-link\"")
+      endif()
    endif()
 endif()
 
 
 #
-# Generated from sourcetree: 64E37B7C-89A7-4083-9219-8C7A9E2CB688;MulleObjCFreeBSDFoundation;no-singlephase;
+# Generated from sourcetree: 64E37B7C-89A7-4083-9219-8C7A9E2CB688;MulleObjCFreeBSDFoundation;no-header,no-require-link,no-singlephase,only-platform-freebsd;
 # Disable with : `mulle-sourcetree mark MulleObjCFreeBSDFoundation no-link`
 # Disable for this platform: `mulle-sourcetree mark MulleObjCFreeBSDFoundation no-cmake-platform-${MULLE_UNAME}`
 # Disable for a sdk: `mulle-sourcetree mark MulleObjCFreeBSDFoundation no-cmake-sdk-<name>`
 #
-if( COLLECT_ALL_LOAD_DEPENDENCY_LIBRARIES_AS_NAMES)
-   list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES "MulleObjCFreeBSDFoundation")
-else()
-   if( NOT MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY)
-      foreach( _TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY_TARGET MulleObjCFreeBSDFoundation)
-         if( TARGET ${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY_TARGET})
-            set( MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY ${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY_TARGET})
-            break()
-         endif()
-      endforeach()
+if( ${CMAKE_SYSTEM_NAME} MATCHES "FreeBSD")
+   if( COLLECT_ALL_LOAD_DEPENDENCY_LIBRARIES_AS_NAMES)
+      list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES "MulleObjCFreeBSDFoundation")
+   else()
       if( NOT MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY)
-         find_library( MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY NAMES
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCFreeBSDFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCFreeBSDFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCFreeBSDFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCFreeBSDFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            MulleObjCFreeBSDFoundation
-            NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
-         )
-         if( NOT MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBRARIES)
+         foreach( _TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY_TARGET MulleObjCFreeBSDFoundation)
+            if( TARGET ${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY_TARGET})
+               set( MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY ${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY_TARGET})
+               break()
+            endif()
+         endforeach()
+         if( NOT MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY)
             find_library( MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY NAMES
                ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCFreeBSDFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
                ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCFreeBSDFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
                ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCFreeBSDFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
                ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCFreeBSDFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
                MulleObjCFreeBSDFoundation
+               NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
             )
-         endif()
-      endif()
-      message( STATUS "MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY is ${MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY}")
-   endif()
-   if( MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY)
-         #
-         # Add MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY to ALL_LOAD_DEPENDENCY_LIBRARIES list.
-         # Disable with: `mulle-sourcetree mark MulleObjCFreeBSDFoundation no-cmake-add`
-         #
-         if( NOT ${MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY} IN_LIST ALL_LOAD_DEPENDENCY_LIBRARIES)
-            list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY})
-         endif()
-         #
-         # Inherit information from dependency.
-         # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
-         # Disable with: `mulle-sourcetree mark MulleObjCFreeBSDFoundation no-cmake-inherit`
-         #
-         # temporarily expand CMAKE_MODULE_PATH
-         get_filename_component( _TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_ROOT "${MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY}" DIRECTORY)
-         get_filename_component( _TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_ROOT "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_ROOT}" DIRECTORY)
-         #
-         #
-         # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
-         # Disable with: `mulle-sourcetree mark MulleObjCFreeBSDFoundation no-cmake-dependency`
-         #
-         foreach( _TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_NAME "MulleObjCFreeBSDFoundation")
-            set( _TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_DIR "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_NAME}/cmake")
-            # use explicit path to avoid "surprises"
-            if( IS_DIRECTORY "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_DIR}")
-               list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_DIR}")
-               # we only want top level INHERIT_OBJC_DEPS, so disable them
-               if( NOT NO_INHERIT_OBJC_DEPS)
-                  set( NO_INHERIT_OBJC_DEPS OFF)
-               endif()
-               list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
-               set( NO_INHERIT_OBJC_DEPS ON)
-               #
-               include( "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
-               #
-               list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
-               list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
-               list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_DIR}")
-               #
-               unset( MULLE_OBJC_FREE_BSD_FOUNDATION_DEFINITIONS)
-               unset( MULLE_OBJC_FREE_BSD_FOUNDATION_RENDEZVOUS_GLOBALS)
-               include( "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND INHERITED_DEFINITIONS ${MULLE_OBJC_FREE_BSD_FOUNDATION_DEFINITIONS})
-               include( "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND RENDEZVOUS_GLOBALS ${MULLE_OBJC_FREE_BSD_FOUNDATION_RENDEZVOUS_GLOBALS})
-               break()
-            else()
-               message( STATUS "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_DIR} not found")
+            if( NOT MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBRARIES)
+               find_library( MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY NAMES
+                  ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCFreeBSDFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
+                  ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCFreeBSDFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
+                  ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCFreeBSDFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
+                  ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCFreeBSDFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
+                  MulleObjCFreeBSDFoundation
+               )
             endif()
-         endforeach()
-         #
-         # Search for "MulleObjCDeps+<name>.h" in include directory.
-         # Disable with: `mulle-sourcetree mark MulleObjCFreeBSDFoundation no-cmake-loader`
-         #
-         if( NOT NO_INHERIT_OBJC_DEPS)
+         endif()
+         message( STATUS "MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY is ${MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY}")
+      endif()
+      if( MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY)
+            #
+            # Add MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY to ALL_LOAD_DEPENDENCY_LIBRARIES list.
+            # Disable with: `mulle-sourcetree mark MulleObjCFreeBSDFoundation no-cmake-add`
+            #
+            if( NOT ${MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY} IN_LIST ALL_LOAD_DEPENDENCY_LIBRARIES)
+               list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY})
+            endif()
+            #
+            # Inherit information from dependency.
+            # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
+            # Disable with: `mulle-sourcetree mark MulleObjCFreeBSDFoundation no-cmake-inherit`
+            #
+            # temporarily expand CMAKE_MODULE_PATH
+            get_filename_component( _TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_ROOT "${MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY}" DIRECTORY)
+            get_filename_component( _TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_ROOT "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_ROOT}" DIRECTORY)
+            #
+            #
+            # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
+            # Disable with: `mulle-sourcetree mark MulleObjCFreeBSDFoundation no-cmake-dependency`
+            #
             foreach( _TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_NAME "MulleObjCFreeBSDFoundation")
-               set( _TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_FILE "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_NAME}/MulleObjCDeps+${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_NAME}.h")
-               if( EXISTS "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_FILE}")
-                  list( APPEND INHERITED_OBJC_DEPS ${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_FILE})
+               set( _TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_DIR "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_NAME}/cmake")
+               # use explicit path to avoid "surprises"
+               if( IS_DIRECTORY "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_DIR}")
+                  list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_DIR}")
+                  # we only want top level INHERIT_OBJC_DEPS, so disable them
+                  if( NOT NO_INHERIT_OBJC_DEPS)
+                     set( NO_INHERIT_OBJC_DEPS OFF)
+                  endif()
+                  list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
+                  set( NO_INHERIT_OBJC_DEPS ON)
+                  #
+                  include( "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
+                  #
+                  list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
+                  list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
+                  list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_DIR}")
+                  #
+                  unset( MULLE_OBJC_FREE_BSD_FOUNDATION_DEFINITIONS)
+                  unset( MULLE_OBJC_FREE_BSD_FOUNDATION_RENDEZVOUS_GLOBALS)
+                  include( "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
+                  list( APPEND INHERITED_DEFINITIONS ${MULLE_OBJC_FREE_BSD_FOUNDATION_DEFINITIONS})
+                  include( "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
+                  list( APPEND RENDEZVOUS_GLOBALS ${MULLE_OBJC_FREE_BSD_FOUNDATION_RENDEZVOUS_GLOBALS})
                   break()
+               else()
+                  message( STATUS "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_DIR} not found")
                endif()
             endforeach()
-         endif()
-   else()
-      # Disable with: `mulle-sourcetree mark MulleObjCFreeBSDFoundation no-require-link`
-      message( SEND_ERROR "MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY was not found in ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCFreeBSDFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCFreeBSDFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCFreeBSDFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCFreeBSDFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
-MulleObjCFreeBSDFoundation")
+            #
+            # Search for "MulleObjCDeps+<name>.h" in include directory.
+            # Disable with: `mulle-sourcetree mark MulleObjCFreeBSDFoundation no-cmake-loader`
+            #
+            if( NOT NO_INHERIT_OBJC_DEPS)
+               foreach( _TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_NAME "MulleObjCFreeBSDFoundation")
+                  set( _TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_FILE "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_NAME}/MulleObjCDeps+${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_NAME}.h")
+                  if( EXISTS "${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_FILE}")
+                     list( APPEND INHERITED_OBJC_DEPS ${_TMP_MULLE_OBJC_FREE_BSD_FOUNDATION_FILE})
+                     break()
+                  endif()
+               endforeach()
+            endif()
+      else()
+         # Enable with: `mulle-sourcetree mark MulleObjCFreeBSDFoundation require-link`
+         message( STATUS "MULLE_OBJC_FREE_BSD_FOUNDATION_LIBRARY is missing but it is marked as \"no-require-link\"")
+      endif()
    endif()
 endif()
 
 
 #
-# Generated from sourcetree: AF8181DD-B873-467D-801F-26D6B80C3375;MulleObjCDarwinFoundation;no-singlephase;
+# Generated from sourcetree: AF8181DD-B873-467D-801F-26D6B80C3375;MulleObjCDarwinFoundation;no-header,no-require-link,no-singlephase,only-platform-darwin;
 # Disable with : `mulle-sourcetree mark MulleObjCDarwinFoundation no-link`
 # Disable for this platform: `mulle-sourcetree mark MulleObjCDarwinFoundation no-cmake-platform-${MULLE_UNAME}`
 # Disable for a sdk: `mulle-sourcetree mark MulleObjCDarwinFoundation no-cmake-sdk-<name>`
 #
-if( COLLECT_ALL_LOAD_DEPENDENCY_LIBRARIES_AS_NAMES)
-   list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES "MulleObjCDarwinFoundation")
-else()
-   if( NOT MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY)
-      foreach( _TMP_MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY_TARGET MulleObjCDarwinFoundation)
-         if( TARGET ${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY_TARGET})
-            set( MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY ${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY_TARGET})
-            break()
-         endif()
-      endforeach()
+if( ${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
+   if( COLLECT_ALL_LOAD_DEPENDENCY_LIBRARIES_AS_NAMES)
+      list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES "MulleObjCDarwinFoundation")
+   else()
       if( NOT MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY)
-         find_library( MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY NAMES
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCDarwinFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCDarwinFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCDarwinFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCDarwinFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            MulleObjCDarwinFoundation
-            NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
-         )
-         if( NOT MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBRARIES)
+         foreach( _TMP_MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY_TARGET MulleObjCDarwinFoundation)
+            if( TARGET ${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY_TARGET})
+               set( MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY ${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY_TARGET})
+               break()
+            endif()
+         endforeach()
+         if( NOT MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY)
             find_library( MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY NAMES
                ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCDarwinFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
                ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCDarwinFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
                ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCDarwinFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
                ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCDarwinFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
                MulleObjCDarwinFoundation
+               NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
             )
-         endif()
-      endif()
-      message( STATUS "MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY is ${MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY}")
-   endif()
-   if( MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY)
-         #
-         # Add MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY to ALL_LOAD_DEPENDENCY_LIBRARIES list.
-         # Disable with: `mulle-sourcetree mark MulleObjCDarwinFoundation no-cmake-add`
-         #
-         if( NOT ${MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY} IN_LIST ALL_LOAD_DEPENDENCY_LIBRARIES)
-            list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY})
-         endif()
-         #
-         # Inherit information from dependency.
-         # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
-         # Disable with: `mulle-sourcetree mark MulleObjCDarwinFoundation no-cmake-inherit`
-         #
-         # temporarily expand CMAKE_MODULE_PATH
-         get_filename_component( _TMP_MULLE_OBJC_DARWIN_FOUNDATION_ROOT "${MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY}" DIRECTORY)
-         get_filename_component( _TMP_MULLE_OBJC_DARWIN_FOUNDATION_ROOT "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_ROOT}" DIRECTORY)
-         #
-         #
-         # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
-         # Disable with: `mulle-sourcetree mark MulleObjCDarwinFoundation no-cmake-dependency`
-         #
-         foreach( _TMP_MULLE_OBJC_DARWIN_FOUNDATION_NAME "MulleObjCDarwinFoundation")
-            set( _TMP_MULLE_OBJC_DARWIN_FOUNDATION_DIR "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_NAME}/cmake")
-            # use explicit path to avoid "surprises"
-            if( IS_DIRECTORY "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_DIR}")
-               list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_DIR}")
-               # we only want top level INHERIT_OBJC_DEPS, so disable them
-               if( NOT NO_INHERIT_OBJC_DEPS)
-                  set( NO_INHERIT_OBJC_DEPS OFF)
-               endif()
-               list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
-               set( NO_INHERIT_OBJC_DEPS ON)
-               #
-               include( "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
-               #
-               list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
-               list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
-               list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_DIR}")
-               #
-               unset( MULLE_OBJC_DARWIN_FOUNDATION_DEFINITIONS)
-               unset( MULLE_OBJC_DARWIN_FOUNDATION_RENDEZVOUS_GLOBALS)
-               include( "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND INHERITED_DEFINITIONS ${MULLE_OBJC_DARWIN_FOUNDATION_DEFINITIONS})
-               include( "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND RENDEZVOUS_GLOBALS ${MULLE_OBJC_DARWIN_FOUNDATION_RENDEZVOUS_GLOBALS})
-               break()
-            else()
-               message( STATUS "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_DIR} not found")
+            if( NOT MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBRARIES)
+               find_library( MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY NAMES
+                  ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCDarwinFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
+                  ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCDarwinFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
+                  ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCDarwinFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
+                  ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCDarwinFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
+                  MulleObjCDarwinFoundation
+               )
             endif()
-         endforeach()
-         #
-         # Search for "MulleObjCDeps+<name>.h" in include directory.
-         # Disable with: `mulle-sourcetree mark MulleObjCDarwinFoundation no-cmake-loader`
-         #
-         if( NOT NO_INHERIT_OBJC_DEPS)
+         endif()
+         message( STATUS "MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY is ${MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY}")
+      endif()
+      if( MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY)
+            #
+            # Add MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY to ALL_LOAD_DEPENDENCY_LIBRARIES list.
+            # Disable with: `mulle-sourcetree mark MulleObjCDarwinFoundation no-cmake-add`
+            #
+            if( NOT ${MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY} IN_LIST ALL_LOAD_DEPENDENCY_LIBRARIES)
+               list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY})
+            endif()
+            #
+            # Inherit information from dependency.
+            # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
+            # Disable with: `mulle-sourcetree mark MulleObjCDarwinFoundation no-cmake-inherit`
+            #
+            # temporarily expand CMAKE_MODULE_PATH
+            get_filename_component( _TMP_MULLE_OBJC_DARWIN_FOUNDATION_ROOT "${MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY}" DIRECTORY)
+            get_filename_component( _TMP_MULLE_OBJC_DARWIN_FOUNDATION_ROOT "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_ROOT}" DIRECTORY)
+            #
+            #
+            # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
+            # Disable with: `mulle-sourcetree mark MulleObjCDarwinFoundation no-cmake-dependency`
+            #
             foreach( _TMP_MULLE_OBJC_DARWIN_FOUNDATION_NAME "MulleObjCDarwinFoundation")
-               set( _TMP_MULLE_OBJC_DARWIN_FOUNDATION_FILE "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_NAME}/MulleObjCDeps+${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_NAME}.h")
-               if( EXISTS "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_FILE}")
-                  list( APPEND INHERITED_OBJC_DEPS ${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_FILE})
+               set( _TMP_MULLE_OBJC_DARWIN_FOUNDATION_DIR "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_NAME}/cmake")
+               # use explicit path to avoid "surprises"
+               if( IS_DIRECTORY "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_DIR}")
+                  list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_DIR}")
+                  # we only want top level INHERIT_OBJC_DEPS, so disable them
+                  if( NOT NO_INHERIT_OBJC_DEPS)
+                     set( NO_INHERIT_OBJC_DEPS OFF)
+                  endif()
+                  list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
+                  set( NO_INHERIT_OBJC_DEPS ON)
+                  #
+                  include( "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
+                  #
+                  list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
+                  list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
+                  list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_DIR}")
+                  #
+                  unset( MULLE_OBJC_DARWIN_FOUNDATION_DEFINITIONS)
+                  unset( MULLE_OBJC_DARWIN_FOUNDATION_RENDEZVOUS_GLOBALS)
+                  include( "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
+                  list( APPEND INHERITED_DEFINITIONS ${MULLE_OBJC_DARWIN_FOUNDATION_DEFINITIONS})
+                  include( "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
+                  list( APPEND RENDEZVOUS_GLOBALS ${MULLE_OBJC_DARWIN_FOUNDATION_RENDEZVOUS_GLOBALS})
                   break()
+               else()
+                  message( STATUS "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_DIR} not found")
                endif()
             endforeach()
-         endif()
-   else()
-      # Disable with: `mulle-sourcetree mark MulleObjCDarwinFoundation no-require-link`
-      message( SEND_ERROR "MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY was not found in ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCDarwinFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCDarwinFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCDarwinFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCDarwinFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
-MulleObjCDarwinFoundation")
+            #
+            # Search for "MulleObjCDeps+<name>.h" in include directory.
+            # Disable with: `mulle-sourcetree mark MulleObjCDarwinFoundation no-cmake-loader`
+            #
+            if( NOT NO_INHERIT_OBJC_DEPS)
+               foreach( _TMP_MULLE_OBJC_DARWIN_FOUNDATION_NAME "MulleObjCDarwinFoundation")
+                  set( _TMP_MULLE_OBJC_DARWIN_FOUNDATION_FILE "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_NAME}/MulleObjCDeps+${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_NAME}.h")
+                  if( EXISTS "${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_FILE}")
+                     list( APPEND INHERITED_OBJC_DEPS ${_TMP_MULLE_OBJC_DARWIN_FOUNDATION_FILE})
+                     break()
+                  endif()
+               endforeach()
+            endif()
+      else()
+         # Enable with: `mulle-sourcetree mark MulleObjCDarwinFoundation require-link`
+         message( STATUS "MULLE_OBJC_DARWIN_FOUNDATION_LIBRARY is missing but it is marked as \"no-require-link\"")
+      endif()
    endif()
 endif()
 
 
 #
-# Generated from sourcetree: 2E986B12-539E-46C0-B2E4-A008BDC547A0;MulleObjCLinuxFoundation;no-singlephase;
+# Generated from sourcetree: 2E986B12-539E-46C0-B2E4-A008BDC547A0;MulleObjCLinuxFoundation;no-header,no-require-link,no-singlephase,only-platform-android,only-platform-linux;
 # Disable with : `mulle-sourcetree mark MulleObjCLinuxFoundation no-link`
 # Disable for this platform: `mulle-sourcetree mark MulleObjCLinuxFoundation no-cmake-platform-${MULLE_UNAME}`
 # Disable for a sdk: `mulle-sourcetree mark MulleObjCLinuxFoundation no-cmake-sdk-<name>`
 #
-if( COLLECT_ALL_LOAD_DEPENDENCY_LIBRARIES_AS_NAMES)
-   list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES "MulleObjCLinuxFoundation")
-else()
-   if( NOT MULLE_OBJC_LINUX_FOUNDATION_LIBRARY)
-      foreach( _TMP_MULLE_OBJC_LINUX_FOUNDATION_LIBRARY_TARGET MulleObjCLinuxFoundation)
-         if( TARGET ${_TMP_MULLE_OBJC_LINUX_FOUNDATION_LIBRARY_TARGET})
-            set( MULLE_OBJC_LINUX_FOUNDATION_LIBRARY ${_TMP_MULLE_OBJC_LINUX_FOUNDATION_LIBRARY_TARGET})
-            break()
-         endif()
-      endforeach()
+if( ${CMAKE_SYSTEM_NAME} MATCHES "Android" OR ${CMAKE_SYSTEM_NAME} MATCHES "Linux")
+   if( COLLECT_ALL_LOAD_DEPENDENCY_LIBRARIES_AS_NAMES)
+      list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES "MulleObjCLinuxFoundation")
+   else()
       if( NOT MULLE_OBJC_LINUX_FOUNDATION_LIBRARY)
-         find_library( MULLE_OBJC_LINUX_FOUNDATION_LIBRARY NAMES
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCLinuxFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCLinuxFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCLinuxFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCLinuxFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            MulleObjCLinuxFoundation
-            NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
-         )
-         if( NOT MULLE_OBJC_LINUX_FOUNDATION_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBRARIES)
+         foreach( _TMP_MULLE_OBJC_LINUX_FOUNDATION_LIBRARY_TARGET MulleObjCLinuxFoundation)
+            if( TARGET ${_TMP_MULLE_OBJC_LINUX_FOUNDATION_LIBRARY_TARGET})
+               set( MULLE_OBJC_LINUX_FOUNDATION_LIBRARY ${_TMP_MULLE_OBJC_LINUX_FOUNDATION_LIBRARY_TARGET})
+               break()
+            endif()
+         endforeach()
+         if( NOT MULLE_OBJC_LINUX_FOUNDATION_LIBRARY)
             find_library( MULLE_OBJC_LINUX_FOUNDATION_LIBRARY NAMES
                ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCLinuxFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
                ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCLinuxFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
                ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCLinuxFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
                ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCLinuxFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
                MulleObjCLinuxFoundation
+               NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
             )
-         endif()
-      endif()
-      message( STATUS "MULLE_OBJC_LINUX_FOUNDATION_LIBRARY is ${MULLE_OBJC_LINUX_FOUNDATION_LIBRARY}")
-   endif()
-   if( MULLE_OBJC_LINUX_FOUNDATION_LIBRARY)
-         #
-         # Add MULLE_OBJC_LINUX_FOUNDATION_LIBRARY to ALL_LOAD_DEPENDENCY_LIBRARIES list.
-         # Disable with: `mulle-sourcetree mark MulleObjCLinuxFoundation no-cmake-add`
-         #
-         if( NOT ${MULLE_OBJC_LINUX_FOUNDATION_LIBRARY} IN_LIST ALL_LOAD_DEPENDENCY_LIBRARIES)
-            list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE_OBJC_LINUX_FOUNDATION_LIBRARY})
-         endif()
-         #
-         # Inherit information from dependency.
-         # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
-         # Disable with: `mulle-sourcetree mark MulleObjCLinuxFoundation no-cmake-inherit`
-         #
-         # temporarily expand CMAKE_MODULE_PATH
-         get_filename_component( _TMP_MULLE_OBJC_LINUX_FOUNDATION_ROOT "${MULLE_OBJC_LINUX_FOUNDATION_LIBRARY}" DIRECTORY)
-         get_filename_component( _TMP_MULLE_OBJC_LINUX_FOUNDATION_ROOT "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_ROOT}" DIRECTORY)
-         #
-         #
-         # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
-         # Disable with: `mulle-sourcetree mark MulleObjCLinuxFoundation no-cmake-dependency`
-         #
-         foreach( _TMP_MULLE_OBJC_LINUX_FOUNDATION_NAME "MulleObjCLinuxFoundation")
-            set( _TMP_MULLE_OBJC_LINUX_FOUNDATION_DIR "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_LINUX_FOUNDATION_NAME}/cmake")
-            # use explicit path to avoid "surprises"
-            if( IS_DIRECTORY "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_DIR}")
-               list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_DIR}")
-               # we only want top level INHERIT_OBJC_DEPS, so disable them
-               if( NOT NO_INHERIT_OBJC_DEPS)
-                  set( NO_INHERIT_OBJC_DEPS OFF)
-               endif()
-               list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
-               set( NO_INHERIT_OBJC_DEPS ON)
-               #
-               include( "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
-               #
-               list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
-               list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
-               list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_DIR}")
-               #
-               unset( MULLE_OBJC_LINUX_FOUNDATION_DEFINITIONS)
-               unset( MULLE_OBJC_LINUX_FOUNDATION_RENDEZVOUS_GLOBALS)
-               include( "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND INHERITED_DEFINITIONS ${MULLE_OBJC_LINUX_FOUNDATION_DEFINITIONS})
-               include( "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND RENDEZVOUS_GLOBALS ${MULLE_OBJC_LINUX_FOUNDATION_RENDEZVOUS_GLOBALS})
-               break()
-            else()
-               message( STATUS "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_DIR} not found")
+            if( NOT MULLE_OBJC_LINUX_FOUNDATION_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBRARIES)
+               find_library( MULLE_OBJC_LINUX_FOUNDATION_LIBRARY NAMES
+                  ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCLinuxFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
+                  ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCLinuxFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
+                  ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCLinuxFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
+                  ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCLinuxFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
+                  MulleObjCLinuxFoundation
+               )
             endif()
-         endforeach()
-         #
-         # Search for "MulleObjCDeps+<name>.h" in include directory.
-         # Disable with: `mulle-sourcetree mark MulleObjCLinuxFoundation no-cmake-loader`
-         #
-         if( NOT NO_INHERIT_OBJC_DEPS)
+         endif()
+         message( STATUS "MULLE_OBJC_LINUX_FOUNDATION_LIBRARY is ${MULLE_OBJC_LINUX_FOUNDATION_LIBRARY}")
+      endif()
+      if( MULLE_OBJC_LINUX_FOUNDATION_LIBRARY)
+            #
+            # Add MULLE_OBJC_LINUX_FOUNDATION_LIBRARY to ALL_LOAD_DEPENDENCY_LIBRARIES list.
+            # Disable with: `mulle-sourcetree mark MulleObjCLinuxFoundation no-cmake-add`
+            #
+            if( NOT ${MULLE_OBJC_LINUX_FOUNDATION_LIBRARY} IN_LIST ALL_LOAD_DEPENDENCY_LIBRARIES)
+               list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE_OBJC_LINUX_FOUNDATION_LIBRARY})
+            endif()
+            #
+            # Inherit information from dependency.
+            # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
+            # Disable with: `mulle-sourcetree mark MulleObjCLinuxFoundation no-cmake-inherit`
+            #
+            # temporarily expand CMAKE_MODULE_PATH
+            get_filename_component( _TMP_MULLE_OBJC_LINUX_FOUNDATION_ROOT "${MULLE_OBJC_LINUX_FOUNDATION_LIBRARY}" DIRECTORY)
+            get_filename_component( _TMP_MULLE_OBJC_LINUX_FOUNDATION_ROOT "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_ROOT}" DIRECTORY)
+            #
+            #
+            # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
+            # Disable with: `mulle-sourcetree mark MulleObjCLinuxFoundation no-cmake-dependency`
+            #
             foreach( _TMP_MULLE_OBJC_LINUX_FOUNDATION_NAME "MulleObjCLinuxFoundation")
-               set( _TMP_MULLE_OBJC_LINUX_FOUNDATION_FILE "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_LINUX_FOUNDATION_NAME}/MulleObjCDeps+${_TMP_MULLE_OBJC_LINUX_FOUNDATION_NAME}.h")
-               if( EXISTS "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_FILE}")
-                  list( APPEND INHERITED_OBJC_DEPS ${_TMP_MULLE_OBJC_LINUX_FOUNDATION_FILE})
+               set( _TMP_MULLE_OBJC_LINUX_FOUNDATION_DIR "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_LINUX_FOUNDATION_NAME}/cmake")
+               # use explicit path to avoid "surprises"
+               if( IS_DIRECTORY "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_DIR}")
+                  list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_DIR}")
+                  # we only want top level INHERIT_OBJC_DEPS, so disable them
+                  if( NOT NO_INHERIT_OBJC_DEPS)
+                     set( NO_INHERIT_OBJC_DEPS OFF)
+                  endif()
+                  list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
+                  set( NO_INHERIT_OBJC_DEPS ON)
+                  #
+                  include( "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
+                  #
+                  list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
+                  list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
+                  list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_DIR}")
+                  #
+                  unset( MULLE_OBJC_LINUX_FOUNDATION_DEFINITIONS)
+                  unset( MULLE_OBJC_LINUX_FOUNDATION_RENDEZVOUS_GLOBALS)
+                  include( "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
+                  list( APPEND INHERITED_DEFINITIONS ${MULLE_OBJC_LINUX_FOUNDATION_DEFINITIONS})
+                  include( "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
+                  list( APPEND RENDEZVOUS_GLOBALS ${MULLE_OBJC_LINUX_FOUNDATION_RENDEZVOUS_GLOBALS})
                   break()
+               else()
+                  message( STATUS "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_DIR} not found")
                endif()
             endforeach()
-         endif()
-   else()
-      # Disable with: `mulle-sourcetree mark MulleObjCLinuxFoundation no-require-link`
-      message( SEND_ERROR "MULLE_OBJC_LINUX_FOUNDATION_LIBRARY was not found in ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCLinuxFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCLinuxFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCLinuxFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCLinuxFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
-MulleObjCLinuxFoundation")
+            #
+            # Search for "MulleObjCDeps+<name>.h" in include directory.
+            # Disable with: `mulle-sourcetree mark MulleObjCLinuxFoundation no-cmake-loader`
+            #
+            if( NOT NO_INHERIT_OBJC_DEPS)
+               foreach( _TMP_MULLE_OBJC_LINUX_FOUNDATION_NAME "MulleObjCLinuxFoundation")
+                  set( _TMP_MULLE_OBJC_LINUX_FOUNDATION_FILE "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_LINUX_FOUNDATION_NAME}/MulleObjCDeps+${_TMP_MULLE_OBJC_LINUX_FOUNDATION_NAME}.h")
+                  if( EXISTS "${_TMP_MULLE_OBJC_LINUX_FOUNDATION_FILE}")
+                     list( APPEND INHERITED_OBJC_DEPS ${_TMP_MULLE_OBJC_LINUX_FOUNDATION_FILE})
+                     break()
+                  endif()
+               endforeach()
+            endif()
+      else()
+         # Enable with: `mulle-sourcetree mark MulleObjCLinuxFoundation require-link`
+         message( STATUS "MULLE_OBJC_LINUX_FOUNDATION_LIBRARY is missing but it is marked as \"no-require-link\"")
+      endif()
    endif()
 endif()
 
 
 #
-# Generated from sourcetree: 8780494F-BD22-466E-894D-6B0124734BF3;MulleObjCWindowsFoundation;no-singlephase;
+# Generated from sourcetree: 8780494F-BD22-466E-894D-6B0124734BF3;MulleObjCWindowsFoundation;no-require-link,no-singlephase,only-platform-mingw,only-platform-msys,only-platform-windows;
 # Disable with : `mulle-sourcetree mark MulleObjCWindowsFoundation no-link`
 # Disable for this platform: `mulle-sourcetree mark MulleObjCWindowsFoundation no-cmake-platform-${MULLE_UNAME}`
 # Disable for a sdk: `mulle-sourcetree mark MulleObjCWindowsFoundation no-cmake-sdk-<name>`
 #
-if( COLLECT_ALL_LOAD_DEPENDENCY_LIBRARIES_AS_NAMES)
-   list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES "MulleObjCWindowsFoundation")
-else()
-   if( NOT MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY)
-      foreach( _TMP_MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY_TARGET MulleObjCWindowsFoundation)
-         if( TARGET ${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY_TARGET})
-            set( MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY ${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY_TARGET})
-            break()
-         endif()
-      endforeach()
+if( ${CMAKE_SYSTEM_NAME} MATCHES "Windows")
+   if( COLLECT_ALL_LOAD_DEPENDENCY_LIBRARIES_AS_NAMES)
+      list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES "MulleObjCWindowsFoundation")
+   else()
       if( NOT MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY)
-         find_library( MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY NAMES
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCWindowsFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCWindowsFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCWindowsFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCWindowsFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            MulleObjCWindowsFoundation
-            NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
-         )
-         if( NOT MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBRARIES)
+         foreach( _TMP_MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY_TARGET MulleObjCWindowsFoundation)
+            if( TARGET ${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY_TARGET})
+               set( MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY ${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY_TARGET})
+               break()
+            endif()
+         endforeach()
+         if( NOT MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY)
             find_library( MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY NAMES
                ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCWindowsFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
                ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCWindowsFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
                ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCWindowsFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
                ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCWindowsFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
                MulleObjCWindowsFoundation
+               NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
             )
-         endif()
-      endif()
-      message( STATUS "MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY is ${MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY}")
-   endif()
-   if( MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY)
-         #
-         # Add MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY to ALL_LOAD_DEPENDENCY_LIBRARIES list.
-         # Disable with: `mulle-sourcetree mark MulleObjCWindowsFoundation no-cmake-add`
-         #
-         if( NOT ${MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY} IN_LIST ALL_LOAD_DEPENDENCY_LIBRARIES)
-            list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY})
-         endif()
-         #
-         # Inherit information from dependency.
-         # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
-         # Disable with: `mulle-sourcetree mark MulleObjCWindowsFoundation no-cmake-inherit`
-         #
-         # temporarily expand CMAKE_MODULE_PATH
-         get_filename_component( _TMP_MULLE_OBJC_WINDOWS_FOUNDATION_ROOT "${MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY}" DIRECTORY)
-         get_filename_component( _TMP_MULLE_OBJC_WINDOWS_FOUNDATION_ROOT "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_ROOT}" DIRECTORY)
-         #
-         #
-         # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
-         # Disable with: `mulle-sourcetree mark MulleObjCWindowsFoundation no-cmake-dependency`
-         #
-         foreach( _TMP_MULLE_OBJC_WINDOWS_FOUNDATION_NAME "MulleObjCWindowsFoundation")
-            set( _TMP_MULLE_OBJC_WINDOWS_FOUNDATION_DIR "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_NAME}/cmake")
-            # use explicit path to avoid "surprises"
-            if( IS_DIRECTORY "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_DIR}")
-               list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_DIR}")
-               # we only want top level INHERIT_OBJC_DEPS, so disable them
-               if( NOT NO_INHERIT_OBJC_DEPS)
-                  set( NO_INHERIT_OBJC_DEPS OFF)
-               endif()
-               list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
-               set( NO_INHERIT_OBJC_DEPS ON)
-               #
-               include( "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
-               #
-               list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
-               list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
-               list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_DIR}")
-               #
-               unset( MULLE_OBJC_WINDOWS_FOUNDATION_DEFINITIONS)
-               unset( MULLE_OBJC_WINDOWS_FOUNDATION_RENDEZVOUS_GLOBALS)
-               include( "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND INHERITED_DEFINITIONS ${MULLE_OBJC_WINDOWS_FOUNDATION_DEFINITIONS})
-               include( "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND RENDEZVOUS_GLOBALS ${MULLE_OBJC_WINDOWS_FOUNDATION_RENDEZVOUS_GLOBALS})
-               break()
-            else()
-               message( STATUS "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_DIR} not found")
+            if( NOT MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBRARIES)
+               find_library( MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY NAMES
+                  ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCWindowsFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
+                  ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCWindowsFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
+                  ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCWindowsFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
+                  ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCWindowsFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
+                  MulleObjCWindowsFoundation
+               )
             endif()
-         endforeach()
-         #
-         # Search for "MulleObjCDeps+<name>.h" in include directory.
-         # Disable with: `mulle-sourcetree mark MulleObjCWindowsFoundation no-cmake-loader`
-         #
-         if( NOT NO_INHERIT_OBJC_DEPS)
+         endif()
+         message( STATUS "MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY is ${MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY}")
+      endif()
+      if( MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY)
+            #
+            # Add MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY to ALL_LOAD_DEPENDENCY_LIBRARIES list.
+            # Disable with: `mulle-sourcetree mark MulleObjCWindowsFoundation no-cmake-add`
+            #
+            if( NOT ${MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY} IN_LIST ALL_LOAD_DEPENDENCY_LIBRARIES)
+               list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY})
+            endif()
+            #
+            # Inherit information from dependency.
+            # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
+            # Disable with: `mulle-sourcetree mark MulleObjCWindowsFoundation no-cmake-inherit`
+            #
+            # temporarily expand CMAKE_MODULE_PATH
+            get_filename_component( _TMP_MULLE_OBJC_WINDOWS_FOUNDATION_ROOT "${MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY}" DIRECTORY)
+            get_filename_component( _TMP_MULLE_OBJC_WINDOWS_FOUNDATION_ROOT "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_ROOT}" DIRECTORY)
+            #
+            #
+            # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
+            # Disable with: `mulle-sourcetree mark MulleObjCWindowsFoundation no-cmake-dependency`
+            #
             foreach( _TMP_MULLE_OBJC_WINDOWS_FOUNDATION_NAME "MulleObjCWindowsFoundation")
-               set( _TMP_MULLE_OBJC_WINDOWS_FOUNDATION_FILE "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_NAME}/MulleObjCDeps+${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_NAME}.h")
-               if( EXISTS "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_FILE}")
-                  list( APPEND INHERITED_OBJC_DEPS ${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_FILE})
+               set( _TMP_MULLE_OBJC_WINDOWS_FOUNDATION_DIR "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_NAME}/cmake")
+               # use explicit path to avoid "surprises"
+               if( IS_DIRECTORY "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_DIR}")
+                  list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_DIR}")
+                  # we only want top level INHERIT_OBJC_DEPS, so disable them
+                  if( NOT NO_INHERIT_OBJC_DEPS)
+                     set( NO_INHERIT_OBJC_DEPS OFF)
+                  endif()
+                  list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
+                  set( NO_INHERIT_OBJC_DEPS ON)
+                  #
+                  include( "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
+                  #
+                  list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
+                  list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
+                  list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_DIR}")
+                  #
+                  unset( MULLE_OBJC_WINDOWS_FOUNDATION_DEFINITIONS)
+                  unset( MULLE_OBJC_WINDOWS_FOUNDATION_RENDEZVOUS_GLOBALS)
+                  include( "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
+                  list( APPEND INHERITED_DEFINITIONS ${MULLE_OBJC_WINDOWS_FOUNDATION_DEFINITIONS})
+                  include( "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
+                  list( APPEND RENDEZVOUS_GLOBALS ${MULLE_OBJC_WINDOWS_FOUNDATION_RENDEZVOUS_GLOBALS})
                   break()
+               else()
+                  message( STATUS "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_DIR} not found")
                endif()
             endforeach()
-         endif()
-   else()
-      # Disable with: `mulle-sourcetree mark MulleObjCWindowsFoundation no-require-link`
-      message( SEND_ERROR "MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY was not found in ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCWindowsFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCWindowsFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCWindowsFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCWindowsFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
-MulleObjCWindowsFoundation")
-   endif()
-endif()
-
-
-#
-# Generated from sourcetree: 4C683D0D-5A61-40F5-9A70-594F9D253AE5;mulle-objc-tools;no-all-load,no-cmake-loader,no-cmake-searchpath,no-import;
-# Disable with : `mulle-sourcetree mark mulle-objc-tools no-link`
-# Disable for this platform: `mulle-sourcetree mark mulle-objc-tools no-cmake-platform-${MULLE_UNAME}`
-# Disable for a sdk: `mulle-sourcetree mark mulle-objc-tools no-cmake-sdk-<name>`
-#
-if( COLLECT_DEPENDENCY_LIBRARIES_AS_NAMES)
-   list( APPEND DEPENDENCY_LIBRARIES "mulle-objc-tools")
-else()
-   if( NOT MULLE__OBJC__TOOLS_LIBRARY)
-      foreach( _TMP_MULLE__OBJC__TOOLS_LIBRARY_TARGET mulle-objc-tools)
-         if( TARGET ${_TMP_MULLE__OBJC__TOOLS_LIBRARY_TARGET})
-            set( MULLE__OBJC__TOOLS_LIBRARY ${_TMP_MULLE__OBJC__TOOLS_LIBRARY_TARGET})
-            break()
-         endif()
-      endforeach()
-      if( NOT MULLE__OBJC__TOOLS_LIBRARY)
-         find_library( MULLE__OBJC__TOOLS_LIBRARY NAMES
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}mulle-objc-tools${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}mulle-objc-tools${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}mulle-objc-tools${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}mulle-objc-tools${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            mulle-objc-tools
-            NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
-         )
-         if( NOT MULLE__OBJC__TOOLS_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBRARIES)
-            find_library( MULLE__OBJC__TOOLS_LIBRARY NAMES
-               ${MULLE_PREFERRED_LIBRARY_PREFIX}mulle-objc-tools${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-               ${MULLE_PREFERRED_LIBRARY_PREFIX}mulle-objc-tools${MULLE_PREFERRED_LIBRARY_SUFFIX}
-               ${MULLE_FALLBACK_LIBRARY_PREFIX}mulle-objc-tools${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-               ${MULLE_FALLBACK_LIBRARY_PREFIX}mulle-objc-tools${MULLE_FALLBACK_LIBRARY_SUFFIX}
-               mulle-objc-tools
-            )
-         endif()
-      endif()
-      message( STATUS "MULLE__OBJC__TOOLS_LIBRARY is ${MULLE__OBJC__TOOLS_LIBRARY}")
-   endif()
-   if( MULLE__OBJC__TOOLS_LIBRARY)
-         #
-         # Add MULLE__OBJC__TOOLS_LIBRARY to DEPENDENCY_LIBRARIES list.
-         # Disable with: `mulle-sourcetree mark mulle-objc-tools no-cmake-add`
-         #
-         if( NOT ${MULLE__OBJC__TOOLS_LIBRARY} IN_LIST DEPENDENCY_LIBRARIES)
-            list( APPEND DEPENDENCY_LIBRARIES ${MULLE__OBJC__TOOLS_LIBRARY})
-         endif()
-         #
-         # Inherit information from dependency.
-         # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
-         # Disable with: `mulle-sourcetree mark mulle-objc-tools no-cmake-inherit`
-         #
-         # temporarily expand CMAKE_MODULE_PATH
-         get_filename_component( _TMP_MULLE__OBJC__TOOLS_ROOT "${MULLE__OBJC__TOOLS_LIBRARY}" DIRECTORY)
-         get_filename_component( _TMP_MULLE__OBJC__TOOLS_ROOT "${_TMP_MULLE__OBJC__TOOLS_ROOT}" DIRECTORY)
-         #
-         #
-         # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
-         # Disable with: `mulle-sourcetree mark mulle-objc-tools no-cmake-dependency`
-         #
-         foreach( _TMP_MULLE__OBJC__TOOLS_NAME "mulle-objc-tools")
-            set( _TMP_MULLE__OBJC__TOOLS_DIR "${_TMP_MULLE__OBJC__TOOLS_ROOT}/include/${_TMP_MULLE__OBJC__TOOLS_NAME}/cmake")
-            # use explicit path to avoid "surprises"
-            if( IS_DIRECTORY "${_TMP_MULLE__OBJC__TOOLS_DIR}")
-               list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE__OBJC__TOOLS_DIR}")
-               # we only want top level INHERIT_OBJC_DEPS, so disable them
-               if( NOT NO_INHERIT_OBJC_DEPS)
-                  set( NO_INHERIT_OBJC_DEPS OFF)
-               endif()
-               list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
-               set( NO_INHERIT_OBJC_DEPS ON)
-               #
-               include( "${_TMP_MULLE__OBJC__TOOLS_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
-               #
-               list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
-               list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
-               list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE__OBJC__TOOLS_DIR}")
-               #
-               unset( MULLE__OBJC__TOOLS_DEFINITIONS)
-               unset( MULLE__OBJC__TOOLS_RENDEZVOUS_GLOBALS)
-               include( "${_TMP_MULLE__OBJC__TOOLS_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND INHERITED_DEFINITIONS ${MULLE__OBJC__TOOLS_DEFINITIONS})
-               include( "${_TMP_MULLE__OBJC__TOOLS_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND RENDEZVOUS_GLOBALS ${MULLE__OBJC__TOOLS_RENDEZVOUS_GLOBALS})
-               break()
-            else()
-               message( STATUS "${_TMP_MULLE__OBJC__TOOLS_DIR} not found")
+            #
+            # Search for "MulleObjCDeps+<name>.h" in include directory.
+            # Disable with: `mulle-sourcetree mark MulleObjCWindowsFoundation no-cmake-loader`
+            #
+            if( NOT NO_INHERIT_OBJC_DEPS)
+               foreach( _TMP_MULLE_OBJC_WINDOWS_FOUNDATION_NAME "MulleObjCWindowsFoundation")
+                  set( _TMP_MULLE_OBJC_WINDOWS_FOUNDATION_FILE "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_NAME}/MulleObjCDeps+${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_NAME}.h")
+                  if( EXISTS "${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_FILE}")
+                     list( APPEND INHERITED_OBJC_DEPS ${_TMP_MULLE_OBJC_WINDOWS_FOUNDATION_FILE})
+                     break()
+                  endif()
+               endforeach()
             endif()
-         endforeach()
-   else()
-      # Disable with: `mulle-sourcetree mark mulle-objc-tools no-require-link`
-      message( SEND_ERROR "MULLE__OBJC__TOOLS_LIBRARY was not found in ${MULLE_PREFERRED_LIBRARY_PREFIX}mulle-objc-tools${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_PREFERRED_LIBRARY_PREFIX}mulle-objc-tools${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}mulle-objc-tools${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}mulle-objc-tools${MULLE_FALLBACK_LIBRARY_SUFFIX}
-mulle-objc-tools")
+      else()
+         # Enable with: `mulle-sourcetree mark MulleObjCWindowsFoundation require-link`
+         message( STATUS "MULLE_OBJC_WINDOWS_FOUNDATION_LIBRARY is missing but it is marked as \"no-require-link\"")
+      endif()
    endif()
 endif()
