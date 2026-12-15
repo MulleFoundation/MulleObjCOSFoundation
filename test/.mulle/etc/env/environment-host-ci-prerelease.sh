@@ -35,6 +35,24 @@ export MULLE_OBJC_BSD_FOUNDATION_BRANCH="prerelease"
 
 
 #
+# MulleObjCBundleFoundation nodetype: ${MULLE_OBJC_BUNDLE_FOUNDATION_NODETYPE:-tar}
+#
+export MULLE_OBJC_BUNDLE_FOUNDATION_NODETYPE="git"
+
+
+#
+# MulleObjCBundleFoundation url: ${MULLE_OBJC_BUNDLE_FOUNDATION_URL:-https://github.com/MulleFoundation/MulleObjCBundleFoundation/archive/${MULLE_TAG}.tar.gz}
+#
+export MULLE_OBJC_BUNDLE_FOUNDATION_URL="https://github.com/MulleFoundation/MulleObjCBundleFoundation.git"
+
+
+#
+# MulleObjCBundleFoundation branch: ${MULLE_OBJC_BUNDLE_FOUNDATION_BRANCH}
+#
+export MULLE_OBJC_BUNDLE_FOUNDATION_BRANCH="prerelease"
+
+
+#
 # MulleObjCContainerFoundation nodetype: ${MULLE_OBJC_CONTAINER_FOUNDATION_NODETYPE:-tar}
 #
 export MULLE_OBJC_CONTAINER_FOUNDATION_NODETYPE="git"
@@ -284,24 +302,6 @@ export DLFCN__WIN32_URL="https://github.com/mulle-core/dlfcn-win32.git"
 # dlfcn-win32 branch: ${DLFCN__WIN32_BRANCH}
 #
 export DLFCN__WIN32_BRANCH="prerelease"
-
-
-#
-# libbacktrace nodetype: ${LIBBACKTRACE_NODETYPE:-tar}
-#
-export LIBBACKTRACE_NODETYPE="git"
-
-
-#
-# libbacktrace url: ${LIBBACKTRACE_URL:-https://github.com/mulle-core/libbacktrace/archive/${MULLE_TAG}.tar.gz}
-#
-export LIBBACKTRACE_URL="https://github.com/mulle-core/libbacktrace.git"
-
-
-#
-# libbacktrace branch: ${LIBBACKTRACE_BRANCH}
-#
-export LIBBACKTRACE_BRANCH="prerelease"
 
 
 #

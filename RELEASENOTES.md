@@ -1,6 +1,14 @@
 ### 0.27.1
 
 
+* `MulleObjCOSFoundation.h` imports `MulleObjCPosixFoundation` when ``_WIN32`` is undefined and `MulleObjCWindowsFoundation` when ``_WIN32`` is defined
+* The remaining platform libraries (`MulleObjCBSDFoundation`, `MulleObjCFreeBSDFoundation`, `MulleObjCDarwinFoundation`, `MulleObjCLinuxFoundation`) stay dependencies but their umbrella headers are no longer imported
+
+
+
+
+
+
 * document that importing `MulleObjCOSFoundation.h` pulls in all platform-specific foundation libraries unconditionally (no per-platform `#if` guards), so a single import is sufficient
 
 

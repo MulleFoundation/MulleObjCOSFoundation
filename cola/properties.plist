@@ -10,7 +10,6 @@
       repo="MulleObjCOSFoundation";
       homepage="https://github.com/MulleFoundation/MulleObjCOSFoundation";
       license="BSD-3-Clause";
-      version="0.27.1";
    };
    dependencies =
    (

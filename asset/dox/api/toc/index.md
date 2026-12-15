@@ -15,11 +15,14 @@ It solves the problem of platform divergence by exposing one API that is
 implemented differently on Unix/POSIX, Linux, BSD, Darwin and Windows. The
 library itself is largely a facade: it declares its own version symbol and
 re-exports the OS-specific classes provided by `MulleObjCOSBaseFoundation`
-(platform-neutral) and the platform libraries (`MulleObjCPosixFoundation`,
-`MulleObjCBSDFoundation`, `MulleObjCFreeBSDFoundation`,
-`MulleObjCDarwinFoundation`, `MulleObjCLinuxFoundation`,
-`MulleObjCWindowsFoundation`). Importing `MulleObjCOSFoundation.h` imports all of
-them unconditionally (there are no per-platform `#if` guards).
+(platform-neutral) and the platform libraries. Importing
+`MulleObjCOSFoundation.h` imports the platform libraries under per-platform
+`#if` guards: `MulleObjCPosixFoundation` is imported when `_WIN32` is not
+defined, and `MulleObjCWindowsFoundation` when `_WIN32` is defined. The
+remaining platform libraries (`MulleObjCBSDFoundation`,
+`MulleObjCFreeBSDFoundation`, `MulleObjCDarwinFoundation`,
+`MulleObjCLinuxFoundation`) are still dependencies but their umbrella headers
+are no longer imported by this header.
 
 ## 2. Key Concepts & Design Philosophy
 
